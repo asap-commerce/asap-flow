@@ -15,7 +15,7 @@ export default function DefinirSenha() {
   useEffect(() => {
     const t = setTimeout(async () => {
       const { data } = await sb().auth.getSession();
-      if (!data.session) { setMsg("Link inválido ou expirado. Peça um novo convite."); return; }
+      if (!data.session) { setMsg("Sessão expirada. Entre de novo pela tela de login."); return; }
       const { data: p } = await sb().from("profiles").select("full_name").eq("id", data.session.user.id).single();
       setName(p?.full_name ?? ""); setReady(true);
     }, 300);
@@ -28,7 +28,7 @@ export default function DefinirSenha() {
     if (p1 !== p2) return setMsg("As senhas não são iguais.");
     const { data, error } = await sb().auth.updateUser({ password: p1 });
     if (error) return setMsg("Não foi possível salvar a senha: " + error.message);
-    if (name.trim()) await sb().from("profiles").update({ full_name: name.trim() }).eq("id", data.user.id);
+    await sb().from("profiles").update({ must_change_password: false, ...(name.trim() ? { full_name: name.trim() } : {}) }).eq("id", data.user.id);
     router.replace("/");
   }
 

@@ -11,7 +11,7 @@ export function sb() {
   return client;
 }
 
-export type Profile = { id: string; email: string; full_name: string; color: string; is_active: boolean; is_admin: boolean };
+export type Profile = { id: string; email: string; full_name: string; color: string; is_active: boolean; is_admin: boolean; must_change_password: boolean };
 export type Folder = { id: string; name: string };
 export type Board = {
   id: string; title: string; folder_id: string | null; created_by: string | null;

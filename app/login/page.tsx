@@ -22,11 +22,6 @@ export default function Login() {
     if (error) return setMsg("E-mail ou senha incorretos.");
     router.replace("/");
   }
-  async function forgot() {
-    if (!email.trim()) return setMsg("Digite seu e-mail acima e clique de novo.");
-    await sb().auth.resetPasswordForEmail(email.trim(), { redirectTo: `${location.origin}/definir-senha` });
-    setMsg("Se o e-mail tiver acesso, você vai receber um link para criar nova senha.");
-  }
 
   return (
     <AuthShell title="Entrar">
@@ -35,7 +30,7 @@ export default function Login() {
         <input className="input" type="password" placeholder="Senha" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
         {msg && <p className="text-xs text-red-600" role="alert">{msg}</p>}
         <button className="btn-gold w-full justify-center" disabled={busy}>{busy ? "Entrando…" : "Entrar"}</button>
-        <button type="button" onClick={forgot} className="w-full text-center text-xs text-indigo hover:underline">Esqueci minha senha</button>
+        <p className="text-center text-xs text-slate-500">Esqueceu a senha? Peça ao administrador uma senha temporária.</p>
       </form>
     </AuthShell>
   );

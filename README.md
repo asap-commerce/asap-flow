@@ -16,15 +16,17 @@ Quadro colaborativo interno da Asap.commerce (post-its, formas, conectores, temp
 A chave `service_role` **nunca** é usada pelo app.
 
 ## Segurança
-- Usuário novo só fica ativo se veio de convite (`auth.users.invited_at`). Cadastro público fica desligado no Supabase.
+- Só o admin cria contas (`admin_create_member`). Cadastro público é recusado pelo banco.
 - Todas as tabelas têm RLS via `is_active_member()`. Desativar um usuário corta o acesso na hora.
 - Elementos do quadro só são gravados pela função `upsert_elements`, que aceita apenas versões mais novas.
 - Canais de tempo real são privados (`board:{id}`) e exigem membro ativo.
 
 ## Como o admin gerencia pessoas
-1. Supabase → Authentication → Users → **Add user → Send invitation**.
-2. A pessoa clica no link do e-mail, cria a senha e entra.
-3. No app, menu **Usuários**: ativar/desativar e dar/tirar admin.
+1. No app, menu **Usuários** → nome + e-mail → **Adicionar pessoa**. O app gera uma senha temporária e uma mensagem pronta para enviar.
+2. No primeiro acesso a pessoa cria a própria senha.
+3. **Nova senha** gera outra senha temporária (substitui "esqueci minha senha"). **Ativo/Desativado** corta o acesso na hora.
+
+Cadastro público é bloqueado no banco (trigger `handle_new_user` recusa usuário sem `invited_at`).
 
 ## Backup
 `.github/workflows/backup.yml` roda todo dia às 03:00 e guarda o dump por 90 dias (aba Actions → artefatos).

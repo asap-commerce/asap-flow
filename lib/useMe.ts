@@ -19,6 +19,7 @@ export function useMe() {
         await sb().auth.signOut();
         return router.replace("/login?inativo=1");
       }
+      if (data.must_change_password) return router.replace("/definir-senha");
       if (alive) setMe(data as Profile);
     })();
     const { data: sub } = sb().auth.onAuthStateChange((ev) => { if (ev === "SIGNED_OUT") router.replace("/login"); });
